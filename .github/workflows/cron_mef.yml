@@ -6,17 +6,20 @@ on:
     - cron: '0 */6 * * *'
   workflow_dispatch: # Permite ejecutarlo manualmente desde GitHub para probar
 
+permissions:
+  contents: write # Necesario para permitir que la acción haga git push
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Configurar Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
-          python-version: '3.9'
+          python-version: '3.12'
 
       - name: Ejecutar script de extracción
         run: python mef_extractor.py # Asegúrate que este sea el nombre de tu archivo
